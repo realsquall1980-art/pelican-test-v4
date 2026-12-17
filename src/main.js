@@ -90,6 +90,8 @@ export function renderBack(ctx, t) {
   const i1 = Math.min(N - 1, Math.ceil((world + half) / PITCH));
   for (let i = i0; i <= i1; i++) {
     const sx0 = panelSX0(i, world), sw = PANEL * SCALE;
+    const modN = getMod(i);
+    if (modN.takeover && !modN.draw) continue;      // 整屏接管格（如 19 竖屏）不作为邻居画框出现
     const loc = K.clamp(t - (SCENES_START + i * SCENE_DUR), 0, SCENE_DUR - 1e-4);
     ctx.save(); ctx.beginPath(); ctx.rect(sx0, 0, sw, VH); ctx.clip();
     if (i === seg.index && cam.w > 0.015) {          // 特写时直接高分辨率重画（避免缓存放大发糊）
