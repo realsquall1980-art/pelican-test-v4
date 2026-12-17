@@ -52,9 +52,9 @@ function video(ctx, local, global) {
   for (let x = -off; x < W0 + dash; x += dash + gap) ctx.fillRect(x, 838, dash, 9);
   // 骑手（扁平插画：粗描边 + 平涂）
   const by = 772 + Math.sin(local * 6.2) * 3;
-  ctx.fillStyle = 'rgba(20,12,30,0.28)'; ctx.beginPath(); ctx.ellipse(270, 800, 150, 13, 0, 0, TAU); ctx.fill();
-  ctx.save(); ctx.translate(270, by); ctx.scale(0.66, 0.66); ctx.translate(-500, -700);
-  drawSkel(ctx, global, { pose: pose(global), line: '#2a2140', lw: 1.6, fillBody: '#fff8ec', billColor: '#ff9a3c', pouch: '#ffb85c', tire: '#2a2140', tireW: 6.4, frame: '#3f4fa0', frameW: 5.4, spokeColor: '#2a2140', spokes: 8, eye: '#2a2140', legW: 6.4, bodyW: 5, neckW: 10 });
+  ctx.fillStyle = 'rgba(20,12,30,0.30)'; ctx.beginPath(); ctx.ellipse(260, 802, 168, 14, 0, 0, TAU); ctx.fill();
+  ctx.save(); ctx.translate(256, by + 2); ctx.scale(0.88, 0.88); ctx.translate(-500, -700);
+  drawSkel(ctx, global, { pose: pose(global), line: '#2a2140', lw: 1.25, fillBody: '#fff8ec', billColor: '#ff9a3c', pouch: '#ffb85c', tire: '#2a2140', tireW: 6.4, frame: '#3f4fa0', frameW: 5.4, spokeColor: '#2a2140', spokes: 8, eye: '#2a2140', legW: 6.4, bodyW: 5, neckW: 10 });
   ctx.restore();
   // 视频内嵌大字（短视频字幕风）
   K.text(ctx, '骑车上路 · 第 1 天', 28, 120, { size: 40, fam: K.F.hei, weight: 800, color: '#ffffff', shadow: { color: 'rgba(40,10,50,0.75)', dx: 2, dy: 3 } });
