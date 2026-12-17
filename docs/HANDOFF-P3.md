@@ -7,8 +7,14 @@
 - **P4 成片** ✅ 完成：30 vs 60 fps 实测（每帧平移峰值 170 vs 90 px → 选 60 fps）；60 fps 全片 8221 帧（8 并行约 4 分钟）→ `out/pelican-test.mp4`（73,079,506 B，yuv420p tv，137.000 s，8220 帧，AAC 256k）；全片 27 格接触表；`tools/verify.mjs`；文档 README/DESIGN/REPRODUCE/VERIFY/RELEASE_NOTES/THIRD_PARTY_NOTICES/LICENSE/LICENSE-MEDIA；20 份 briefs
 - **发布**：见下（GitHub 新干净仓库 + Release v4.0.0；本地 WebUI upload 直链）
 
+## 发布状态（已完成）
+- 公开仓库（新建干净仓库、main 分支）：https://github.com/realsquall1980-art/pelican-test-v4
+- tag `v4.0.0`；交付件入库 `deliverables/`（mp4 73 MB / wav 26 MB / contact-sheet / verify.txt）
+- GitHub token 为细粒度且无权调 Release/Pages/Contents API（403）→ 未建 Release、未启用 Pages；可下载链接 = codeload zip：https://codeload.github.com/realsquall1980-art/pelican-test-v4/zip/refs/tags/v4.0.0 （本机实测可达；raw.githubusercontent 本机不可达）
+- 本地 WebUI upload 目录：`hermes-home/runtime/webui/home/upload/default/pelican-v4/`
+
 ## 唯一 next_action
-把成片/配乐/接触表/verify 上传到 WebUI upload「pelican-v4」与 GitHub Release v4.0.0，给用户可点链接；等用户看完反馈（迭代 3 次 → 终片）。
+等用户看完成片/接触表反馈（要求迭代三次 → 终片）；有反馈按点名格修改后重渲受影响帧、重编码、重 verify、重推。
 
 ## 复现（实测耗时）
 - `FILM_GAIN=0.575 node tools/render-audio.mjs --out audio/out/film_mix.wav` → 148 s
