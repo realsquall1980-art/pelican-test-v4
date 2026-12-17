@@ -103,7 +103,7 @@ function base() {
   return K.layer('s02-base', 1000, 1000, (g) => {
     // 泥壁
     const bg = g.createLinearGradient(0, 0, 0, 1000);
-    bg.addColorStop(0, '#dbbd8c'); bg.addColorStop(0.55, '#d2af78'); bg.addColorStop(1, '#b98f55');
+    bg.addColorStop(0, '#cfae7c'); bg.addColorStop(0.55, '#c39d64'); bg.addColorStop(1, '#a98147');
     g.fillStyle = bg; g.fillRect(0, 0, 1000, 1000);
     const rnd = K.mulberry32(29);
     for (let i = 0; i < 26; i++) {
@@ -120,12 +120,12 @@ function base() {
       g.beginPath(); g.ellipse(x, y, w, h, rnd() * 3, 0, TAU); g.fill();
     }
     K.speckle(g, 1000, 1000, { seed: 13, n: 4200, light: 0.10, dark: 0.12, size: 2 });
-    // 细裂
+    // 细裂（多而长）
     g.strokeStyle = 'rgba(92,64,32,0.42)'; g.lineWidth = 1.7;
-    for (let i = 0; i < 7; i++) { let x = rnd() * 1000, y = rnd() * 600; g.beginPath(); g.moveTo(x, y); for (let s = 0; s < 6; s++) { x += (rnd() - 0.4) * 70; y += 20 + rnd() * 50; g.lineTo(x, y); } g.stroke(); }
+    for (let i = 0; i < 12; i++) { let x = rnd() * 1000, y = rnd() * 600; g.beginPath(); g.moveTo(x, y); for (let s = 0; s < 8; s++) { x += (rnd() - 0.4) * 70; y += 20 + rnd() * 50; g.lineTo(x, y); } g.stroke(); }
 
     // —— 顶部饰带（翼日轮 + 莲/莎草交替）——
-    g.fillStyle = '#e4cd9d'; g.fillRect(0, 34, 1000, 118);
+    g.fillStyle = '#d8bf8d'; g.fillRect(0, 34, 1000, 118);
     g.strokeStyle = P.redD; g.lineWidth = 5; g.strokeRect(0, 34, 1000, 118);
     g.strokeStyle = P.gold; g.lineWidth = 2.4; g.strokeRect(0, 42, 1000, 102);
     // 翼日轮
@@ -236,6 +236,117 @@ function base() {
     g.fillStyle = '#1e1710'; g.beginPath(); g.moveTo(-2, -138); g.quadraticCurveTo(34, -134, 26, -84); g.quadraticCurveTo(10, -86, 6, -108); g.closePath(); g.fill();
     g.beginPath(); g.moveTo(-16, -132); g.lineTo(-22, -140); g.lineTo(-8, -140); g.closePath(); g.fill();
     g.restore();
+  });
+}
+
+
+// ---------- 老化层：罩染 / 烟熏水渍 / 剥落露泥 / 裂缝 / 点状起甲 ----------
+function aging() {
+  return K.layer('s02-aging', 1000, 1000, (g) => {
+    const rnd = K.mulberry32(77);
+    // 整体熟化：乘性褐调 + 淡黄罩染
+    g.fillStyle = 'rgba(120,84,40,0.17)'; g.fillRect(0, 0, 1000, 1000);
+    g.fillStyle = 'rgba(150,112,58,0.10)'; g.fillRect(0, 0, 1000, 1000);
+
+    // 顶部流下的水渍条痕
+    for (let i = 0; i < 18; i++) {
+      const x = rnd() * 1000, w = 14 + rnd() * 46, len = 120 + rnd() * 420;
+      const gr = g.createLinearGradient(0, 0, 0, len);
+      gr.addColorStop(0, `rgba(74,50,24,${(0.14 + rnd() * 0.16).toFixed(3)})`); gr.addColorStop(1, 'rgba(74,50,24,0)');
+      g.fillStyle = gr; g.fillRect(x, 0, w, len);
+    }
+    // 底部潮气/烟熏
+    const gb = g.createLinearGradient(0, 600, 0, 1000);
+    gb.addColorStop(0, 'rgba(56,38,16,0)'); gb.addColorStop(1, 'rgba(56,38,16,0.40)');
+    g.fillStyle = gb; g.fillRect(0, 600, 1000, 400);
+
+    // 盐霜（几处浅白晕）
+    for (const [sx, sy, sr] of [[420, 250, 130], [760, 560, 110], [180, 500, 90]]) {
+      const gr = g.createRadialGradient(sx, sy, 0, sx, sy, sr);
+      gr.addColorStop(0, 'rgba(240,230,206,0.22)'); gr.addColorStop(1, 'rgba(240,230,206,0)');
+      g.fillStyle = gr; g.fillRect(sx - sr, sy - sr, sr * 2, sr * 2);
+    }
+
+    // 剥落块（露粗泥 + 草筋 + 边缘亮/暗）
+    const flake = (cx, cy, rx, ry, seed) => {
+      const r2 = K.mulberry32(seed);
+      const n = 30, pts = [];
+      for (let k = 0; k < n; k++) {
+        const a = k / n * TAU, rr = 1 + (r2() - 0.5) * 0.38;
+        pts.push({ x: cx + Math.cos(a) * rx * rr, y: cy + Math.sin(a) * ry * rr });
+      }
+      const trace = () => { g.beginPath(); pts.forEach((q, k) => (k ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y))); g.closePath(); };
+      trace(); g.fillStyle = '#c6b089'; g.fill();
+      g.save(); trace(); g.clip();
+      g.fillStyle = '#b39562'; g.beginPath(); g.ellipse(cx + rx * 0.12, cy + ry * 0.1, rx * 0.66, ry * 0.62, r2() * 3, 0, TAU); g.fill();
+      g.strokeStyle = 'rgba(104,80,44,0.5)'; g.lineWidth = 1.4;
+      const m = Math.max(8, Math.round(rx * ry / 70));
+      for (let i = 0; i < m; i++) {
+        const x = cx + (r2() - 0.5) * rx * 2, y = cy + (r2() - 0.5) * ry * 2, a = r2() * 3.14, l = 8 + r2() * 16;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+      }
+      g.fillStyle = 'rgba(88,64,34,0.45)';
+      for (let i = 0; i < m / 3; i++) { g.beginPath(); g.arc(cx + (r2() - 0.5) * rx * 1.8, cy + (r2() - 0.5) * ry * 1.8, 1 + r2() * 2.4, 0, TAU); g.fill(); }
+      g.restore();
+      trace(); g.strokeStyle = 'rgba(242,226,192,0.85)'; g.lineWidth = 3.0; g.stroke();
+      trace(); g.strokeStyle = 'rgba(70,48,22,0.5)'; g.lineWidth = 1.4; g.stroke();
+    };
+    flake(930, 88, 100, 78, 5);     // 右上角
+    flake(64, 676, 78, 58, 9);      // 左下角
+    flake(52, 300, 40, 96, 12);     // 左缘
+    flake(962, 470, 44, 82, 15);    // 右缘
+    flake(312, 118, 58, 24, 21);    // 顶饰带缺块
+    flake(650, 694, 46, 14, 23);    // 底栏缺块
+    flake(880, 190, 26, 34, 27);    // 右上小缺
+    flake(120, 176, 30, 20, 31);    // 左上小缺
+
+    // 长裂缝（暗线 + 一侧亮边 + 分叉）
+    const crack = (x0, y0, len, steps, seed, w) => {
+      const r2 = K.mulberry32(seed); let x = x0, y = y0; const seg = [];
+      for (let i = 0; i < steps; i++) { x += (r2() - 0.5) * len * 0.42; y += len / steps; seg.push([x, y]); }
+      for (const [col, lw, ox, oy] of [['rgba(244,228,196,0.22)', w + 1.0, 1.2, 0.5], ['rgba(52,34,14,0.80)', w, 0, 0]]) {
+        g.strokeStyle = col; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(x0 + ox, y0 + oy); for (const [px, py] of seg) g.lineTo(px + ox, py + oy); g.stroke();
+      }
+      // 分叉
+      const bi = Math.floor(steps * (0.3 + r2() * 0.4));
+      if (bi > 0 && bi < seg.length - 1) {
+        let bx = seg[bi][0], by = seg[bi][1];
+        g.strokeStyle = 'rgba(52,34,14,0.68)'; g.lineWidth = w * 0.7;
+        g.beginPath(); g.moveTo(bx, by);
+        for (let i = 0; i < 4; i++) { bx += (r2() - 0.5) * 50 + (r2() < 0.5 ? -14 : 14); by += 14 + r2() * 22; g.lineTo(bx, by); }
+        g.stroke();
+      }
+    };
+    crack(160, 60, 420, 12, 3, 2.2);
+    crack(470, 150, 380, 10, 8, 1.9);
+    crack(700, 60, 520, 14, 14, 2.6);
+    crack(858, 470, 300, 9, 19, 2.0);
+    crack(250, 430, 360, 10, 24, 1.8);
+    crack(420, 520, 260, 8, 29, 1.6);
+    crack(60, 520, 240, 7, 33, 1.9);
+
+    // 点状起甲（细碎掉色；用整数像素小方块，保证逐次渲染完全一致）
+    for (let i = 0; i < 1400; i++) {
+      const x = Math.floor(rnd() * 1000), y = Math.floor(140 + rnd() * 640);
+      const w = 1 + Math.floor(rnd() * 3), h = 1 + Math.floor(rnd() * 2);
+      const a = Math.floor(rnd() * 4);
+      g.fillStyle = ['rgba(214,190,146,0.50)', 'rgba(206,180,132,0.38)', 'rgba(190,160,112,0.30)', 'rgba(226,206,166,0.56)'][a];
+      g.fillRect(x, y, w, h);
+    }
+    // 几处半透掉色薄片（折线多边形，不用椭圆弧）
+    for (let i = 0; i < 14; i++) {
+      const cx = rnd() * 1000, cy = 180 + rnd() * 560, rx2 = 14 + rnd() * 26, ry2 = 10 + rnd() * 18;
+      const rot = rnd() * 3.14, n = 7;
+      g.fillStyle = `rgba(206,180,132,${(0.3 + rnd() * 0.28).toFixed(2)})`;
+      g.beginPath();
+      for (let k = 0; k < n; k++) {
+        const a = k / n * TAU + rot, rr = 0.72 + rnd() * 0.5;
+        const px = cx + Math.cos(a) * rx2 * rr, py = cy + Math.sin(a) * ry2 * rr;
+        k ? g.lineTo(px, py) : g.moveTo(px, py);
+      }
+      g.closePath(); g.fill();
+    }
   });
 }
 
@@ -438,12 +549,15 @@ export function draw(ctx, local, global) {
   }
   ctx.restore();
 
+  // 老化层（罩染/剥落/裂缝/起甲）
+  ctx.drawImage(aging(), 0, 0);
+
   // 壁面光照 + 暗角
   const lt = 0.06 + 0.04 * K.noise2(local * 1.8, 2.3);
   const gr = ctx.createRadialGradient(420, 820, 80, 460, 480, 760);
   gr.addColorStop(0, `rgba(255,226,170,${lt})`); gr.addColorStop(0.6, `rgba(255,206,140,${lt * 0.3})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = gr; ctx.fillRect(0, 0, 1000, 1000);
-  K.vignette(ctx, 1000, 1000, 0.26, '30,18,8');
+  K.vignette(ctx, 1000, 1000, 0.40, '26,15,6');
 }
 
 export const roadTint = 'rgba(190,150,92,0.9)';

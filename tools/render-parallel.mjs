@@ -27,7 +27,7 @@ const t0 = Date.now();
 let done = 0, errsAll = [];
 async function worker(id) {
   const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, protocolTimeout: 600000,
-    args: ['--no-sandbox', '--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--font-render-hinting=none'] });
+    args: ['--no-sandbox', '--ignore-gpu-blocklist', '--disable-gpu-rasterization', '--font-render-hinting=none'] });
   const page = await browser.newPage();
   await page.setViewport({ width: 1920, height: 1080, deviceScaleFactor: 1 });
   const errs = [];
