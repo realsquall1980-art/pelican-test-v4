@@ -1,0 +1,23 @@
+// 20 格中英字幕（梗的一行）
+export const CAPS = [
+  ['最早的鹈鹕测试：还没有自行车，先画了再说。', 'The earliest pelican test: no bicycle yet — they painted it anyway.'],
+  ['画师先把鹈鹕打了格，再请它站好别动，定格。', 'The scribe gridded the pelican first, then asked it to hold still.'],
+  ['车马出行，队尾多了一辆鹈鹕自行车，拓工没敢问。', 'Chariots in procession — and one pelican bicycle the stone-cutter dared not question.'],
+  ['一根线到底：羽毛、飘带、车铃，都在吴带当风里。', 'One unbroken line: feathers, ribbons and a bell, all in the wind.'],
+  ['巨峰之下，鹈鹕只有一粒米大——镜头凑近才找得到。', 'Beneath the great peak the pelican is a grain of rice — lean in to find it.'],
+  ['虹桥上的人齐刷刷回头：下桥的那辆车是谁的？', 'Half of Rainbow Bridge turns round: whose is that contraption coming down?'],
+  ['点是一，横是五：踏板转一圈，抄写员就添一笔。', 'A dot is one, a bar is five: every pedal turn adds a notch to the codex.'],
+  ['金边花园里，宾客从四个方向同时围观同一只鹈鹕。', 'In the gold-bordered garden, courtiers watch one pelican from four sides at once.'],
+  ['寥寥数笔，大片留白，鹈鹕翻了个标志性的白眼。', 'A few strokes, mostly emptiness — and the pelican’s signature side-eye.'],
+  ['镂空的鹈鹕、镂空的车，操纵杆在下面戳，轮子一顿一顿。', 'Openwork pelican, openwork bicycle; rods poke from below, the wheels stutter on.'],
+  ['東海道五十三次，第五十四次是一辆鹈鹕自行车。', 'Fifty-three stations of the Tōkaidō — the fifty-fourth is a pelican on a bicycle.'],
+  ['夜空在旋涡，丝柏在旋涡，车轮也跟着旋。', 'The sky swirls, the cypress swirls, so do the wheels.'],
+  ['桥上呐喊的人一回头，被骑车那位吓回了正常表情。', 'The screamer turns — and the rider startles him back to a normal face.'],
+  ['楼梯墙上没有鹈鹕，只有一道影子在一节一节往上爬。', 'No pelican on the stair wall — only a shadow, climbing step by step.'],
+  ['转错旋钮：鹈鹕拧成一团李萨如图形，下一拍弹回原形。', 'One knob too far: the pelican twists into a Lissajous, and snaps back next beat.'],
+  ['跳坑、吃金币、强拍弹 1UP——四个声道，一枚像素不多。', 'Jump the pit, take the coin, 1UP on the downbeat — four channels, not a pixel more.'],
+  ['“对方正在输入……”，然后发来一张 256 色、一抖一抖的动图。', '“Typing…” — then a 256-colour, stuttering GIF arrives.'],
+  ['磁带慢到 0.79 倍，粉紫天空下，大理石胸像也在围观。', 'The tape drags to 0.79×; under pink-purple skies even marble busts look on.'],
+  ['画面突然收窄成 9:16：点赞上飘，弹幕上飘，进度条走完正好过框。', 'Sudden 9:16: hearts rise, comments drift, the progress bar ends right at the frame.'],
+  ['最后一份答卷：一行行代码把它写出来——全片最精致的一格。', 'The final answer, written line by line in code — the finest plate of all.'],
+];

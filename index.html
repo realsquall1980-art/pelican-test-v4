@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>鹈鹕测试 · The Pelican Test</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;background:#0b0a09;color:#e8e0cd;font-family:"PingFang SC",sans-serif;height:100%}
+  #wrap{display:flex;flex-direction:column;height:100%}
+  #stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden}
+  #frame{position:relative;aspect-ratio:16/9;max-width:100%;max-height:100%}
+  #frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #gl{position:absolute;inset:0;z-index:2}
+  #gl canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #fg{z-index:3}
+  body.render{overflow:hidden}
+  body.render #bar{display:none}
+  body.render #stage{padding:0}
+  body.render #frame{width:1920px;height:1080px;max-width:none;max-height:none}
+  #bar{padding:10px 16px 14px;background:#17140f;border-top:1px solid #2c261d}
+  #row{display:flex;align-items:center;gap:12px}
+  button{background:#3a2f20;color:#f0e6cf;border:1px solid #5c4a2e;border-radius:6px;padding:6px 14px;font-size:15px;cursor:pointer}
+  #seek{flex:1}
+  #label{font-size:14px;min-width:300px;text-align:right;color:#c9b98f}
+</style>
+<script src="vendor/p5.min.js"></script>
+<script src="vendor/p5.brush.js"></script>
+</head><body>
+<div id="wrap">
+  <div id="stage"><div id="frame">
+    <canvas id="base" width="1920" height="1080"></canvas>
+    <div id="gl"></div>
+    <canvas id="fg" width="1920" height="1080"></canvas>
+  </div></div>
+  <div id="bar"><div id="row">
+    <button id="play">▶ 播放</button>
+    <input id="seek" type="range" min="0" max="1000" value="0">
+    <span id="label">—</span>
+  </div></div>
+</div>
+<script type="module">
+// 三层：base 2D / gl = p5 WEBGL + p5.brush（全页唯一 p5 实例；brush 是全局单例）/ fg 2D。
+// 取帧 = 整屏截图（WEBGL 只能走合成器读回，实测）；render 模式整屏恰为 1920×1080。
+import { renderBack, renderBrush, renderFront, SCENES, TOTAL, segment } from './src/main.js';
+
+const Q = new URLSearchParams(location.search);
+const RENDER = Q.has('render');
+if (RENDER) document.body.classList.add('render');
+const bgCtx = document.getElementById('base').getContext('2d');
+const fgCtx = document.getElementById('fg').getContext('2d');
+const seekEl = document.getElementById('seek'), label = document.getElementById('label'), playBtn = document.getElementById('play');
+let t = 0, playing = false, glReady = false, warmed = false, p5inst = null, playT0 = 0, playBase = 0;
+
+new p5((p) => {
+  p.setup = () => {
+    p.createCanvas(1920, 1080, p.WEBGL); p.pixelDensity(1); p.clear();
+    brush.instance(p); brush.load();
+    if (RENDER) p.noLoop();
+    p5inst = p; glReady = true;
+  };
+  p.draw = () => {
+    p.randomSeed(1337); p.noiseSeed(1337);     // 笔触只依赖 t
+    renderBrush(p, t);
+  };
+}, document.getElementById('gl'));
+
+function paintLabel() {
+  const s = segment(t);
+  label.textContent = (s.kind === 'scene' ? `${String(s.index + 1).padStart(2, '0')} ${SCENES[s.index].zh}` : s.kind === 'intro' ? 'Intro · 片头' : 'Outro · 新闻发布会') + `  ${t.toFixed(2)}s / ${TOTAL.toFixed(1)}s`;
+  if (!playing) seekEl.value = String(Math.round(t / TOTAL * 1000));
+}
+// p5.brush 会吞页面第一帧（惰性初始化）→ 首次先热身一次
+window.__seek = async (tt) => {
+  t = Math.min(TOTAL, Math.max(0, tt));
+  if (window.__audioSeek) window.__audioSeek(t);
+  renderBack(bgCtx, t); paintLabel();
+  if (glReady) {
+    if (!warmed) { warmed = true; const pr = p5inst.redraw(); if (pr && pr.then) await pr; }
+    const pr = p5inst.redraw();
+    if (pr && pr.then) await pr; else await new Promise((r) => requestAnimationFrame(r));
+  }
+  renderFront(fgCtx, t);
+};
+window.__ready = () => glReady;
+window.__TOTAL = TOTAL; window.__SCENES = SCENES;
+
+function loop() {
+  if (!playing) return;
+  const at = window.__audioTime ? window.__audioTime() : null;
+  const nt = at != null ? at : playBase + (performance.now() - playT0) / 1000;
+  if (nt >= TOTAL) { window.__seek(TOTAL); playing = false; playBtn.textContent = '▶ 播放'; paintLabel(); return; }
+  window.__seek(nt);
+  requestAnimationFrame(loop);
+}
+playBtn.onclick = async () => {
+  playing = !playing;
+  playBtn.textContent = playing ? '⏸ 暂停' : '▶ 播放';
+  if (playing) {
+    if (t >= TOTAL - 0.01) await window.__seek(0);
+    if (window.__audioStart) await window.__audioStart(t);
+    playBase = t; playT0 = performance.now();
+    requestAnimationFrame(loop);
+  } else if (window.__audioStop) window.__audioStop();
+};
+seekEl.oninput = async () => { playing = false; if (window.__audioStop) window.__audioStop(); playBtn.textContent = '▶ 播放'; window.__seek(seekEl.value / 1000 * TOTAL); };
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Space') { e.preventDefault(); playBtn.click(); }
+  if (e.code === 'ArrowRight') window.__seek(t + 1);
+  if (e.code === 'ArrowLeft') window.__seek(t - 1);
+});
+if (Q.has('t')) window.__seek(parseFloat(Q.get('t')));
+if (Q.has('autoplay')) playBtn.click();
+</script>
+</body></html>
