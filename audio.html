@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>pelican-test-v4 · audio render</title></head>
+<body><script type="module">
+import { renderFilmWav } from './src/audio/offline.js';
+window.__renderAudio = async (from = 0, to = null, gain = 1) => {
+  const r = await renderFilmWav({ from, to: to ?? undefined, gain, log: (s) => console.log('[audio] ' + s) });
+  window.__wav = r.wav;
+  return { bytes: r.wav.length, frames: r.frames, sr: r.sr, peakV: r.peakV, gain: r.gain, rmsDb: r.rmsDb, ms: r.ms };
+};
+window.__wavChunk = (off, len) => {
+  const sub = window.__wav.subarray(off, off + len); let s = ''; const CH = 0x8000;
+  for (let i = 0; i < sub.length; i += CH) s += String.fromCharCode.apply(null, sub.subarray(i, i + CH));
+  return btoa(s);
+};
+window.__audioReady = true;
+</script></body></html>

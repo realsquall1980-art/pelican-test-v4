@@ -40,6 +40,7 @@
 // 三层：base 2D / gl = p5 WEBGL + p5.brush（全页唯一 p5 实例；brush 是全局单例）/ fg 2D。
 // 取帧 = 整屏截图（WEBGL 只能走合成器读回，实测）；render 模式整屏恰为 1920×1080。
 import { renderBack, renderBrush, renderFront, SCENES, TOTAL, segment } from './src/main.js';
+import './src/audio/realtime.js';
 
 const Q = new URLSearchParams(location.search);
 const RENDER = Q.has('render');
@@ -86,7 +87,7 @@ function loop() {
   if (!playing) return;
   const at = window.__audioTime ? window.__audioTime() : null;
   const nt = at != null ? at : playBase + (performance.now() - playT0) / 1000;
-  if (nt >= TOTAL) { window.__seek(TOTAL); playing = false; playBtn.textContent = '▶ 播放'; paintLabel(); return; }
+  if (nt >= TOTAL) { window.__seek(TOTAL); playing = false; if (window.__audioStop) window.__audioStop(); playBtn.textContent = '▶ 播放'; paintLabel(); return; }
   window.__seek(nt);
   requestAnimationFrame(loop);
 }
