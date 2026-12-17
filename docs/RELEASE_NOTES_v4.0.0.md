@@ -4,6 +4,11 @@
 
 ## 资产
 
+> 注：本仓库的 GitHub token 无 Release API 权限，故资产直接提交在仓库 `deliverables/`（tag `v4.0.0`）：
+> https://github.com/realsquall1980-art/pelican-test-v4/tree/main/deliverables
+> 直链示例：https://raw.githubusercontent.com/realsquall1980-art/pelican-test-v4/main/deliverables/pelican-test.mp4
+
+
 | 文件 | 大小 | SHA-256 | 说明 |
 |---|---|---|---|
 | `pelican-test.mp4` | 73,079,506 B | `583d828f6e6272374fd07bd433552797af7538978eabe80ed46546ae547cc624` | 成片：H.264 High / yuv420p (tv) / 1920×1080 / 60 fps CFR / 8220 帧 / 137.000 s；AAC-LC 256k 48 kHz 立体声；faststart |

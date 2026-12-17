@@ -9,11 +9,11 @@
 
 | 交付 | 位置 |
 |---|---|
-| 成片 MP4（H.264 High / yuv420p / AAC 256k / faststart） | `out/pelican-test.mp4`；Release 资产 `pelican-test.mp4` |
-| 离线配乐 WAV（48 kHz 16-bit 立体声，−16 LUFS） | `audio/out/film_mix.wav`；Release 资产 `film_mix.wav` |
-| 浏览器预览页（底部播放条 + 实时 Web Audio） | 仓库根目录 `index.html`（需经 http 服务打开，见下） |
-| 全片接触表 | `out/p4/contact-sheet.jpg`；Release 资产 `contact-sheet.jpg` |
-| 验收报告 | `docs/VERIFY.md`（`verify.txt`） |
+| 成片 MP4（H.264 High / yuv420p / AAC 256k / faststart，73 MB） | `deliverables/pelican-test.mp4`（GitHub 仓库内可直接下载；本地渲染产物在 `out/pelican-test.mp4`） |
+| 离线配乐 WAV（48 kHz 16-bit 立体声，−16.1 LUFS） | `deliverables/film_mix.wav`（`audio/out/film_mix.wav`） |
+| 浏览器预览页（底部播放条 + 实时 Web Audio） | 仓库根目录 `index.html`（需经 http 服务打开，见下；GitHub Pages 因仓库 token 无 Pages 权限未启用，本地打开即可） |
+| 全片接触表（27 格） | `deliverables/contact-sheet.jpg` |
+| 验收报告（PASS 51 / FAIL 0） | `deliverables/verify.txt` ≡ `docs/VERIFY.md` |
 
 本地预览：`python3 -m http.server 8080` 后打开 `http://localhost:8080/index.html`（WebGL 与 ES module 需 http 协议；Chrome 点「播放」即实时合成画面与音乐，进度条可拖，空格暂停，←/→ 逐秒）。
 
